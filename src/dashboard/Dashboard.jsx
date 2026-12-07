@@ -1,6 +1,4 @@
 import React, { useEffect, useState, useRef } from "react";
-import { useContext } from "react";
-import { AuthContext } from "../auth/AuthProvider";
 import { signOut } from "../firebase";
 
 
@@ -217,7 +215,7 @@ function Dashboard() {
         <span>{currentSong.title} {currentSong.artist && <span className="text-sm opacity-60">by {currentSong.artist}</span>}</span>
         <audio
           ref={audioRef}
-          src={"/src/assets/songs/" + encodeURIComponent(currentSong.title) + ".mp3"}
+          src={currentSong.fileUrl || currentSong.audioUrl || "/src/assets/songs/" + encodeURIComponent(currentSong.title) + ".mp3"}
           controls
           autoPlay={isPlaying}
           className="max-w-lg"
