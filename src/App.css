@@ -1,13 +1,75 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @plugin "daisyui";
 
 
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.auth-error {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  color: #17201c;
   text-align: center;
-  font-family: 'Roboto', Arial, Helvetica, sans-serif;
+}
+
+.auth-error h1, .auth-error p { margin: 0; }
+.auth-error p { color: #68756c; }
+.auth-error button { padding: 10px 14px; border: 0; border-radius: 5px; color: #fff; background: #285d46; cursor: pointer; }
+
+.login-screen {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr);
+  color: #f8fafc;
+  background: #121212;
+}
+.login-brand-panel {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(35px, 8vw, 110px);
+  background: radial-gradient(ellipse at 82% 18%, #553e702e, transparent 39%), #151419;
+}
+.login-logo { width: 92px; height: 92px; margin-bottom: 48px; border: 1px solid #ffffff24; border-radius: 16px; object-fit: cover; box-shadow: 0 16px 50px #0008; }
+.login-kicker { margin: 0; color: #d3a636; font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.login-brand-panel h1 { margin: 15px 0 13px; font-family: "Playfair Display", Georgia, serif; font-size: clamp(48px, 7vw, 82px); font-weight: 500; letter-spacing: 0; line-height: .99; }
+.login-brand-panel h1 em { color: #eab308; font-weight: 500; }
+.login-description { max-width: 360px; margin: 0; color: #aaa6b1; font-size: 14px; line-height: 1.7; }
+.login-spectrum { display: flex; height: 54px; align-items: center; gap: 5px; margin-top: 48px; }
+.login-spectrum span { width: 3px; height: 20%; border-radius: 4px; background: linear-gradient(#a37de4, #eab308); opacity: .8; }
+.login-spectrum span:nth-child(2n) { height: 47%; }
+.login-spectrum span:nth-child(3n) { height: 80%; }
+.login-spectrum span:nth-child(4n) { height: 34%; }
+.login-spectrum span:nth-child(5n) { height: 100%; }
+.login-spectrum span:nth-child(6n) { height: 56%; }
+.login-form-panel { display: grid; min-height: 100vh; align-content: center; justify-items: center; padding: 40px; border-left: 1px solid #ffffff12; background: #121212; }
+.login-form-content { width: min(100%, 370px); }
+.login-form-content h2 { margin: 12px 0 7px; font-family: "Playfair Display", Georgia, serif; font-size: 34px; font-weight: 600; letter-spacing: 0; }
+.login-form-content .login-description { margin-bottom: 30px; }
+.google-signin { display: flex; width: 100%; min-height: 50px; align-items: center; justify-content: center; gap: 11px; border: 1px solid #514d58; border-radius: 6px; color: #f8fafc; background: #1e1e24; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; transition: background .16s ease, border-color .16s ease; }
+.google-signin:hover { border-color: #eab308; background: #28252c; }
+.google-signin:disabled { cursor: progress; opacity: .65; }
+.login-footnote { margin: 22px 0 0; color: #77727f; font-size: 10px; text-align: center; }
+.login-error { margin: 0 0 14px; color: #ffb4a3; font-size: 12px; }
+@media (max-width: 700px) {
+  .login-screen { grid-template-columns: 1fr; }
+  .login-brand-panel { min-height: 46vh; justify-content: end; padding: 30px 26px; }
+  .login-logo { width: 60px; height: 60px; margin-bottom: 24px; border-radius: 11px; }
+  .login-brand-panel h1 { margin: 10px 0; font-size: 48px; }
+  .login-brand-panel .login-description { font-size: 12px; }
+  .login-spectrum { position: relative; right: auto; bottom: auto; align-self: flex-start; height: 36px; margin: 16px 0 0; opacity: .75; }
+  .login-form-panel { min-height: 54vh; align-content: start; padding: 44px 26px 34px; border-top: 1px solid #ffffff12; border-left: 0; }
+  .login-form-content h2 { font-size: 28px; }
+  .login-form-content .login-description { margin-bottom: 22px; }
 }

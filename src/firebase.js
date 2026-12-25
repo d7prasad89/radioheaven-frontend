@@ -19,5 +19,19 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
 export const signInWithGoogle = () => signInWithPopup(auth, googleProvider);
-export const signOut = () => fbSignOut(auth);
+export const signOut = async () => {
+  const user = auth.currentUser;
+  if (user) {
+    try {
+      const token = await user.getIdToken();
+      await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:8080"}/api/auth/logout`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    } catch (error) {
+      console.warn("Backend logout failed:", error);
+    }
+  }
+  return fbSignOut(auth);
+};
 export const getIdToken = async (user) => user ? user.getIdToken(/* forceRefresh=false */) : null;
